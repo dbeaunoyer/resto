@@ -5,14 +5,14 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   /* ---------- Loader + titre lettre par lettre ---------- */
-  document.body.classList.add('loading');
+  document.documentElement.classList.add('loading');
   $$('.split').forEach(el => {
     el.innerHTML = [...el.textContent].map((c, i) =>
       `<span class="ch" style="transition-delay:${0.25 + i * 0.06}s">${c}</span>`).join('');
   });
   const start = () => {
     $('#loader').classList.add('done');
-    document.body.classList.remove('loading');
+    document.documentElement.classList.remove('loading');
     document.body.classList.add('ready');
     $$('.hero .reveal').forEach((el, i) => setTimeout(() => el.classList.add('in'), 700 + i * 150));
   };

@@ -1,0 +1,11 @@
+{
+  "name": "ombre-doree",
+  "private": true,
+  "description": "Landing page statique d'un restaurant fictif (GitHub Pages)",
+  "scripts": {
+    "verif": "node outils/verif-visuel.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}
