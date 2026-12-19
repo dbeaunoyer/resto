@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -43,9 +43,27 @@
       <span class="bars"><i></i><i></i><i></i><i></i></span>
       <span class="sound-label">Son</span>
     </button>
-    <a href="#reserver" class="btn btn-gold" data-hover>Réserver</a>
+    <a href="#reserver" class="btn btn-gold nav-cta" data-hover>Réserver</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav>
+    <a href="#philosophie"><span>01</span>Philosophie</a>
+    <a href="#menu"><span>02</span>Menu</a>
+    <a href="#galerie"><span>03</span>Galerie</a>
+    <a href="#chef"><span>04</span>Le chef</a>
+    <a href="#reserver"><span>05</span>Réserver</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <span>Mercredi au samedi · 18 h et 20 h 30</span>
+    <button class="sound" id="soundBtnMobile" aria-pressed="false" aria-label="Activer l'ambiance sonore">
+      <span class="bars"><i></i><i></i><i></i><i></i></span>
+      <span class="sound-label">Ambiance sonore</span>
+    </button>
+  </div>
+</div>
 
 <main id="top">
 
@@ -227,6 +245,6 @@
   <p class="container footer-note">Restaurant fictif — site de démonstration. Visuels et ambiance sonore générés en code.</p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

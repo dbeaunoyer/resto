@@ -32,6 +32,43 @@
   }
 
   /* ---------- Nav ---------- */
+  /* ---------- Menu mobile ---------- */
+  const burger = $('#burger'), mm = $('#mobileMenu'), root = document.documentElement, main = $('main'), footer = $('footer');
+  const onMQ = (mq, f) => mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f);
+  let menuOpen = false, hideT;
+  const setMenu = (open, focusBurger) => {
+    if (open === menuOpen) return;
+    menuOpen = open;
+    root.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    [main, footer].forEach(el => { el.inert = open; open ? el.setAttribute('aria-hidden', 'true') : el.removeAttribute('aria-hidden'); });
+    clearTimeout(hideT);
+    if (open) {
+      mm.hidden = false;
+      requestAnimationFrame(() => { if (menuOpen) { mm.classList.add('open'); $('a', mm).focus({ preventScroll: true }); } });
+    } else {
+      mm.classList.remove('open');
+      hideT = setTimeout(() => { if (!menuOpen) mm.hidden = true; }, 450);
+      if (focusBurger) burger.focus();
+    }
+  };
+  burger.addEventListener('click', () => setMenu(!menuOpen));
+  document.addEventListener('click', e => { if (menuOpen && e.target.closest('a[href^="#"]')) setMenu(false); });
+  addEventListener('keydown', e => {
+    if (!menuOpen) return;
+    if (e.key === 'Escape') return setMenu(false, true);
+    if (e.key === 'Tab') {
+      // Garder le focus dans le menu (liens, son) et le bouton de fermeture
+      const f = [burger, ...$$('a, button', mm)];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      else if (i === -1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  onMQ(matchMedia('(min-width: 901px)'), e => { if (e.matches) setMenu(false); });
+
   const nav = $('#nav');
   const onScrollNav = () => nav.classList.toggle('scrolled', scrollY > 40);
   addEventListener('scroll', onScrollNav, { passive: true }); onScrollNav();
@@ -240,7 +277,14 @@
 
   /* ---------- Galerie horizontale ---------- */
   const gal = $('#galerie'), track = $('#galleryTrack'), bar = $('#galleryBar');
+  const mobileGal = matchMedia('(max-width: 900px) and (pointer: coarse)');
+  track.addEventListener('scroll', () => {
+    if (!mobileGal.matches) return;
+    const max = track.scrollWidth - track.clientWidth;
+    bar.style.width = (max > 0 ? track.scrollLeft / max * 100 : 0) + '%';
+  }, { passive: true });
   function onGallery() {
+    if (mobileGal.matches) { track.style.transform = ''; return; }
     const b = gal.getBoundingClientRect();
     const total = gal.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -b.top / total));
@@ -326,8 +370,8 @@
       });
     };
   }
-  const sBtn = $('#soundBtn');
-  sBtn.addEventListener('click', () => {
+  const sBtns = [$('#soundBtn'), $('#soundBtnMobile')];
+  const toggleSound = () => {
     if (!audio.ctx) buildAudio();
     audio.on = !audio.on;
     audio.ctx.resume();
@@ -335,8 +379,11 @@
     audio.master.gain.cancelScheduledValues(t);
     audio.master.gain.setValueAtTime(audio.master.gain.value, t);
     audio.master.gain.linearRampToValueAtTime(audio.on ? 0.55 : 0, t + 1.2);
-    sBtn.classList.toggle('on', audio.on);
-    sBtn.setAttribute('aria-pressed', audio.on);
-    sBtn.setAttribute('aria-label', audio.on ? 'Couper l\'ambiance sonore' : 'Activer l\'ambiance sonore');
-  });
+    sBtns.forEach(b => {
+      b.classList.toggle('on', audio.on);
+      b.setAttribute('aria-pressed', audio.on);
+      b.setAttribute('aria-label', audio.on ? 'Couper l\'ambiance sonore' : 'Activer l\'ambiance sonore');
+    });
+  };
+  sBtns.forEach(b => b.addEventListener('click', toggleSound));
 })();
