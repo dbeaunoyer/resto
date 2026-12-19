@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ombre Dorée — Table gastronomique</title>
+<meta name="description" content="Ombre Dorée : cuisine de feu et de saison. Menu dégustation, accords et réservations.">
+<meta name="theme-color" content="#0b0907">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b0907' stroke='%23c9a45c' stroke-width='3'/%3E%3Cpath d='M32 14c6 10 12 14 12 24a12 12 0 0 1-24 0c0-6 4-9 6-14 2 4 4 5 6 5-2-5-2-10 0-15z' fill='%23c9a45c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Intro -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-mark" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="54" class="ring"/>
+    <path d="M60 24c10 17 22 24 22 42a22 22 0 0 1-44 0c0-11 7-16 11-25 3 7 7 9 11 9-4-9-4-17 0-26z" class="flame"/>
+  </svg>
+  <div class="loader-word">Ombre Dorée</div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 24c10 17 22 24 22 42a22 22 0 0 1-44 0c0-11 7-16 11-25 3 7 7 9 11 9-4-9-4-17 0-26z"/></svg>
+    Ombre Dorée
+  </a>
+  <nav class="nav-links">
+    <a href="#philosophie" data-hover>Philosophie</a>
+    <a href="#menu" data-hover>Menu</a>
+    <a href="#galerie" data-hover>Galerie</a>
+    <a href="#chef" data-hover>Le chef</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="sound" id="soundBtn" aria-pressed="false" aria-label="Activer l'ambiance sonore" data-hover>
+      <span class="bars"><i></i><i></i><i></i><i></i></span>
+      <span class="sound-label">Son</span>
+    </button>
+    <a href="#reserver" class="btn btn-gold" data-hover>Réserver</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow reveal">Cuisine de feu · Saison · Terroir</p>
+      <h1 class="hero-title" aria-label="Ombre Dorée">
+        <span class="line"><span class="split">Ombre</span></span>
+        <span class="line italic"><span class="split">Dorée</span></span>
+      </h1>
+      <p class="hero-sub reveal">Douze couverts. Un seul feu. Une soirée qui se raconte en neuf services.</p>
+      <div class="hero-cta reveal">
+        <a href="#reserver" class="btn btn-gold" data-hover>Réserver une table</a>
+        <a href="#menu" class="btn btn-ghost" data-hover>Découvrir le menu</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span>Défiler</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Braise</span><em>✦</em><span>Fumée</span><em>✦</em><span>Racines</span><em>✦</em><span>Sel de mer</span><em>✦</em><span>Miel brûlé</span><em>✦</em><span>Érable</span><em>✦</em>
+      <span>Braise</span><em>✦</em><span>Fumée</span><em>✦</em><span>Racines</span><em>✦</em><span>Sel de mer</span><em>✦</em><span>Miel brûlé</span><em>✦</em><span>Érable</span><em>✦</em>
+    </div>
+  </div>
+
+  <!-- PHILOSOPHIE -->
+  <section class="philo" id="philosophie">
+    <div class="philo-orbs" aria-hidden="true">
+      <div class="orb o1" data-speed="0.15"></div>
+      <div class="orb o2" data-speed="-0.1"></div>
+      <div class="orb o3" data-speed="0.25"></div>
+    </div>
+    <div class="container philo-grid">
+      <div>
+        <p class="eyebrow reveal">01 — Philosophie</p>
+        <h2 class="section-title reveal">Le feu comme<br><em>seul ingrédient</em> qui ne change jamais.</h2>
+      </div>
+      <div class="philo-text">
+        <p class="reveal">Tout ce qui arrive à notre table passe par la braise : le pain, le beurre, même le dessert. Le reste suit le rythme des saisons et des producteurs qui nous entourent, à moins de cent kilomètres.</p>
+        <p class="reveal">Pas de carte figée. Le menu s'écrit chaque matin, au retour du marché, et se termine quand le dernier morceau de bois devient cendre.</p>
+        <div class="stats">
+          <div class="stat reveal"><span class="num" data-count="12">0</span><span class="lbl">couverts par soir</span></div>
+          <div class="stat reveal"><span class="num" data-count="9">0</span><span class="lbl">services</span></div>
+          <div class="stat reveal"><span class="num" data-count="100">0</span><span class="lbl">km, rayon des producteurs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <p class="eyebrow reveal">02 — La carte</p>
+      <h2 class="section-title reveal">Neuf services,<br><em>une seule flamme.</em></h2>
+
+      <div class="tabs reveal" role="tablist">
+        <button role="tab" class="tab active" data-tab="degustation" aria-selected="true" data-hover>Dégustation</button>
+        <button role="tab" class="tab" data-tab="vegetal" aria-selected="false" data-hover>Végétal</button>
+        <button role="tab" class="tab" data-tab="accords" aria-selected="false" data-hover>Accords</button>
+        <span class="tab-indicator" aria-hidden="true"></span>
+      </div>
+
+      <div class="menu-layout">
+        <ol class="menu-list" id="menuList"></ol>
+        <div class="plate-stage" aria-hidden="true">
+          <div class="plate-halo"></div>
+          <div class="plate" id="plate"></div>
+          <div class="plate-caption" id="plateCaption"></div>
+        </div>
+      </div>
+      <p class="menu-price reveal">Menu dégustation <strong>245 $</strong> · Accords mets et vins <strong>140 $</strong></p>
+    </div>
+  </section>
+
+  <!-- GALERIE horizontale -->
+  <section class="gallery" id="galerie">
+    <div class="gallery-sticky">
+      <div class="gallery-head container">
+        <p class="eyebrow">03 — Galerie</p>
+        <h2 class="section-title">Une soirée,<br><em>en tableaux.</em></h2>
+      </div>
+      <div class="gallery-track" id="galleryTrack">
+        <figure class="card art-1"><div class="art"></div><figcaption><span>I</span>L'arrivée — le feu est déjà allumé</figcaption></figure>
+        <figure class="card art-2"><div class="art"></div><figcaption><span>II</span>Pétoncle, beurre noisette fumé</figcaption></figure>
+        <figure class="card art-3"><div class="art"></div><figcaption><span>III</span>Le comptoir du chef</figcaption></figure>
+        <figure class="card art-4"><div class="art"></div><figcaption><span>IV</span>Betterave cendrée, chèvre frais</figcaption></figure>
+        <figure class="card art-5"><div class="art"></div><figcaption><span>V</span>La cave, 400 étiquettes</figcaption></figure>
+        <figure class="card art-6"><div class="art"></div><figcaption><span>VI</span>Miel brûlé, glace au foin</figcaption></figure>
+      </div>
+      <div class="gallery-progress"><span id="galleryBar"></span></div>
+    </div>
+  </section>
+
+  <!-- CHEF -->
+  <section class="chef" id="chef">
+    <div class="container chef-grid">
+      <div class="chef-card tilt" id="tiltCard" data-hover>
+        <div class="chef-portrait">
+          <svg viewBox="0 0 300 380" aria-hidden="true">
+            <defs>
+              <radialGradient id="cg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#3a2a1a"/><stop offset="1" stop-color="#0d0a07"/></radialGradient>
+              <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#e9cf8f"/><stop offset="1" stop-color="#9b7533"/></linearGradient>
+            </defs>
+            <rect width="300" height="380" fill="url(#cg)"/>
+            <g fill="none" stroke="url(#gold)" stroke-width="1.4" stroke-linecap="round">
+              <path d="M150 70c-34 0-56 26-56 62 0 30 14 58 30 72l-6 28c-48 10-82 40-92 88h268c-10-48-44-78-92-88l-6-28c16-14 30-42 30-72 0-36-22-62-56-62z"/>
+              <path d="M110 58c-8-22 10-40 26-34 6-16 34-16 40 0 16-6 34 12 26 34-14 8-78 8-92 0z"/>
+              <path d="M124 262l26 30 26-30"/>
+              <path d="M128 140c6-4 14-4 20 0M152 140c6-4 14-4 20 0" opacity=".7"/>
+              <path d="M140 186c6 5 14 5 20 0" opacity=".7"/>
+            </g>
+          </svg>
+          <div class="shine" aria-hidden="true"></div>
+        </div>
+        <div class="chef-name">Élise Marchand<span>Chef-propriétaire</span></div>
+      </div>
+      <div class="chef-text">
+        <p class="eyebrow reveal">04 — Le chef</p>
+        <blockquote class="quote reveal">« Je cuisine comme on raconte une histoire au coin du feu : lentement, avec des silences, et toujours une fin qu'on n'attendait pas. »</blockquote>
+        <p class="reveal">Formée entre Lyon et Montréal, Élise a ouvert Ombre Dorée avec une seule idée en tête : un comptoir, un foyer, et des gens qui mangent en regardant cuire leur repas.</p>
+        <ul class="awards reveal">
+          <li><span>★★</span>Guide des tables d'exception</li>
+          <li><span>N°7</span>Palmarès des 100 meilleures tables</li>
+          <li><span>2026</span>Chef de l'année, catégorie feu</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉSERVATION -->
+  <section class="reserve" id="reserver">
+    <canvas id="smoke" aria-hidden="true"></canvas>
+    <div class="container reserve-inner">
+      <p class="eyebrow reveal">05 — Réservation</p>
+      <h2 class="section-title reveal">Votre place<br><em>au coin du feu.</em></h2>
+      <form class="form reveal" id="form" novalidate>
+        <label class="field"><span>Nom</span><input type="text" name="nom" required autocomplete="off" placeholder="Votre nom"></label>
+        <label class="field"><span>Date</span><input type="date" name="date" required></label>
+        <div class="field"><span>Convives</span>
+          <div class="guests" role="radiogroup" aria-label="Nombre de convives">
+            <button type="button" data-g="1" data-hover>1</button>
+            <button type="button" data-g="2" class="on" data-hover>2</button>
+            <button type="button" data-g="3" data-hover>3</button>
+            <button type="button" data-g="4" data-hover>4</button>
+            <button type="button" data-g="6" data-hover>6</button>
+          </div>
+        </div>
+        <div class="field"><span>Service</span>
+          <div class="guests seat" role="radiogroup" aria-label="Service">
+            <button type="button" data-s="18 h" class="on" data-hover>18 h</button>
+            <button type="button" data-s="20 h 30" data-hover>20 h 30</button>
+          </div>
+        </div>
+        <button class="btn btn-gold btn-big" type="submit" data-hover><span>Confirmer la demande</span></button>
+        <p class="form-note">Site de démonstration : aucune donnée n'est envoyée ni conservée.</p>
+      </form>
+      <div class="confirm" id="confirm" hidden>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M38 62l15 15 31-33"/></svg>
+        <h3>Merci, <span id="cName"></span>.</h3>
+        <p id="cText"></p>
+        <button class="btn btn-ghost" id="again" data-hover>Nouvelle demande</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="brand big">Ombre Dorée</div>
+    <div><h4>Adresse</h4><p>123, rue des Braises<br>Ville imaginaire</p></div>
+    <div><h4>Heures</h4><p>Mercredi au samedi<br>Services à 18 h et 20 h 30</p></div>
+    <div><h4>Contact</h4><p>bonjour@ombre-doree.example<br>555 0123</p></div>
+  </div>
+  <p class="container footer-note">Restaurant fictif — site de démonstration. Visuels et ambiance sonore générés en code.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
